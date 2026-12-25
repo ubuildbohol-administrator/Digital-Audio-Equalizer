@@ -4,7 +4,7 @@
 # All audio/DSP logic lives in app.py (unchanged).
 # This file:
 #   1. Starts a Flask REST API on http://localhost:8765
-#   2. Serves eq_studio_ui.html at http://localhost:8765/
+#   2. Serves index.html (+ signal.js) at http://localhost:8765/
 #   3. Opens that URL in the system default browser
 #
 # REST endpoints consumed by the HTML:
@@ -103,7 +103,13 @@ CORS(flask)   # allow same-machine browser requests
 
 @flask.route("/")
 def index():
-    return send_from_directory(HERE, "eq_studio_ui.html")
+    return send_from_directory(HERE, "index.html")
+
+
+@flask.route("/signal.js")
+def signal_js():
+    # Windows can map .js to text/plain, which browsers refuse for modules.
+    return send_from_directory(HERE, "signal.js", mimetype="text/javascript")
 
 
 @flask.route("/ports")
